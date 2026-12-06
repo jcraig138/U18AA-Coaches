@@ -1,2 +1,5 @@
-.pf-xg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
-.pf-xg .rv-card { min-width: 0; }
+.pf-keys { margin-top: var(--cds-gap-md); gap: var(--cds-gap-sm); }
+.pf-keys .rv-trhead { display: flex; flex-direction: column; gap: 2px; }
+.pf-kgrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); min-height: 0; }
+.pf-kgrid .rv-trbig { font-size: 1.6rem; }
+@media print { .pf-kgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pf-keys { break-inside: avoid; } }
