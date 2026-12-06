@@ -42,7 +42,7 @@ function build() {
 }
 let wrap = null;
 function before() {
-  forceLight(true); window.dispatchEvent(new Event('rv-tab'));
+  forceLight(true); { const s = document.getElementById('pf-sel'); if (s && s.value) s.dispatchEvent(new Event('change')); }
   const P = window.rvPF; if (!P || !chosen.length || wrap) return;
   const c = P.prep(); if (!c || c === 'error') return;
   const label = Object.fromEntries([...$('pf-sel').options].map(o => [o.value, o.textContent]));
@@ -60,7 +60,7 @@ function before() {
   });
   document.documentElement.classList.add('pf-printing');
 }
-function after() { if (wrap) { wrap.remove(); wrap = null; } document.documentElement.classList.remove('pf-printing'); forceLight(false); window.dispatchEvent(new Event('rv-tab')); }
+function after() { if (wrap) { wrap.remove(); wrap = null; } document.documentElement.classList.remove('pf-printing'); forceLight(false); { const s = document.getElementById('pf-sel'); if (s && s.value) s.dispatchEvent(new Event('change')); } }
 function init() {
   const btn = $('pf-set'), pb = $('pf-print'); if (!btn || btn.dataset.ready) return; btn.dataset.ready = '1';
   btn.textContent = 'Several players';

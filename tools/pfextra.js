@@ -65,5 +65,5 @@ window.rvPFExtra = function (c, p, body, kind) {
   }
   charts.forEach(f => f());
 };
-window.dispatchEvent(new Event('rv-tab'));
+{ const s = document.getElementById('pf-sel'); if (s && s.value) s.dispatchEvent(new Event('change')); }
 })();

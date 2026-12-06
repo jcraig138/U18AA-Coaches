@@ -82,7 +82,7 @@ async function run(list, btn) {
   $('profiles').appendChild(stage);
   try {
     await loadH2C();
-    forceLight(true); window.dispatchEvent(new Event('rv-tab'));
+    forceLight(true); { const s = document.getElementById('pf-sel'); if (s && s.value) s.dispatchEvent(new Event('change')); }
     const c = P.prep(); if (!c || c === 'error') throw new Error('data not loaded');
     const label = Object.fromEntries([...$('pf-sel').options].map(o => [o.value, o.textContent]));
     const date = new Date().toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -115,7 +115,7 @@ async function run(list, btn) {
     const msg = 'Could not build the PDF: ' + (e && e.message || e);
     if (note) note.textContent = msg; else alertless(msg);
   } finally {
-    forceLight(false); window.dispatchEvent(new Event('rv-tab'));
+    forceLight(false); { const s = document.getElementById('pf-sel'); if (s && s.value) s.dispatchEvent(new Event('change')); }
     stage.remove(); go.textContent = old; go.disabled = false; busy = false; if ($('pf-go')) count();
   }
 }
