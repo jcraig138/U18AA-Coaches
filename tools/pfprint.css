@@ -1,0 +1,11 @@
+.pf-hint { margin-top: var(--cds-gap-xs); }
+.pf-hint.pf-flash { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.pf-print-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 3px solid #F7CE46; padding-bottom: 6px; margin-bottom: 12px; font-size: 13px; color: #555; }
+#pf-printwrap { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+#pf-printwrap .pf-page { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+@media print {
+  .rv, #profiles { background: #fff !important; color: #1a1a1a; }
+  .pf-printing #pf-body, .pf-printing .pf-ctl { display: none !important; }
+  #pf-printwrap .pf-page + .pf-page { break-before: page; }
+  .pf-pick, .pf-hint { display: none !important; }
+}

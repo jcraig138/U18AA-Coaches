@@ -3,6 +3,9 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let built = false;
+const LIGHT = {"--color-border-line": "#e3e1dc", "--cds-chart-axis": "#9a978f", "--cds-chart-grid": "#e8e6e1", "--color-ok": "#2e7d32", "--color-bad": "#c62828", "--color-bg": "#ffffff", "--cds-border": "#d6d3cc", "--cds-text-secondary": "#5f5e5a", "--color-panel": "#f7f6f3", "--color-fg": "#1a1a1a", "--color-warn": "#b26a00", "--cds-surface-popover": "#ffffff", "--color-fg-muted": "#5f5e5a"};
+function forceLight(on) { const nodes = [document.documentElement, ...document.querySelectorAll('.rv')]; nodes.forEach(n => { for (const k in LIGHT) { if (on) n.style.setProperty(k, LIGHT[k]); else n.style.removeProperty(k); } n.style.colorScheme = on ? 'light' : ''; }); }
+
 function groups() {
   return [...$('pf-sel').querySelectorAll('optgroup')].map(g => ({ lab: g.label, opts: [...g.querySelectorAll('option')].map(o => ({ v: o.value, t: o.textContent })) }));
 }
@@ -79,7 +82,7 @@ async function run(list, btn) {
   $('profiles').appendChild(stage);
   try {
     await loadH2C();
-    root.setAttribute('data-theme', 'light');
+    forceLight(true); window.dispatchEvent(new Event('rv-tab'));
     const c = P.prep(); if (!c || c === 'error') throw new Error('data not loaded');
     const label = Object.fromEntries([...$('pf-sel').options].map(o => [o.value, o.textContent]));
     const date = new Date().toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -102,7 +105,6 @@ async function run(list, btn) {
       imgs.push({ w: cv.width, h: cv.height, bytes: b64bytes(cv.toDataURL('image/jpeg', 0.9)) });
       pg.remove();
     }
-    if (prevT === null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', prevT);
     const pdf = makePdf(imgs);
     const file = (names.length === 1 ? 'Ravens profile - ' + (label[names[0]] || names[0]) : `Ravens profiles - ${names.length} players`).replace(/[\\/:*?"<>|#]+/g, ' ').replace(/\s+/g, ' ').trim() + '.pdf';
     let dl = null;
@@ -113,7 +115,7 @@ async function run(list, btn) {
     const msg = 'Could not build the PDF: ' + (e && e.message || e);
     if (note) note.textContent = msg; else alertless(msg);
   } finally {
-    if (prevT === null) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', prevT);
+    forceLight(false); window.dispatchEvent(new Event('rv-tab'));
     stage.remove(); go.textContent = old; go.disabled = false; busy = false; if ($('pf-go')) count();
   }
 }
