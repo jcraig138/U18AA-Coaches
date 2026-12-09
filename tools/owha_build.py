@@ -8,7 +8,7 @@ inp,out=sys.argv[1:3]
 rows=[];div=None;rank=0
 for line in open(inp+'/st.txt'):
     line=line.rstrip('\n')
-    if not line.strip(): continue
+    if not line.strip() or line.startswith('Team\t'): continue
     if '\t' not in line: div=line.strip();rank=0;continue
     p=line.split('\t'); rank+=1
     rows.append(dict(division=div,rank=rank,team=re.sub(r' #\d+.*$','',p[0]),gp=p[1],w=p[2],l=p[3],t=p[4],otl=p[5],sol=p[6],pts=p[7],gf=p[8],ga=p[9],diff=p[10],pim=p[11],win_pct=p[12]))
