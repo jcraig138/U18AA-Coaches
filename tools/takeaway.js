@@ -4,15 +4,13 @@ const $ = id => document.getElementById(id);
 const enc = s => encodeURIComponent(s);
 const dm = d => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { day: 'numeric', month: 'short' });
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
-function mark(src, where, field, text) { const s = document.createElement('span'); s.setAttribute('data-source', src); if (where) s.setAttribute('data-where', where); s.setAttribute('data-field', field); s.textContent = text; return s; }
-function put(el, parts) { el.textContent = ''; parts.forEach(p => el.append(typeof p === 'string' ? document.createTextNode(p) : p)); el.classList.remove('dash-skeleton'); }
+function mark(src, where, field, text) { const s = document.createElement('span'); s.setAttribute('data-source', src); if (where) s.setAttribute('data-where', where); s.setAttribute('data-field', field); s.style.display = 'inline'; s.style.whiteSpace = 'normal'; s.textContent = text; return s; }
+function put(el, parts) { el.textContent = ''; el.style.display = 'block'; parts.forEach(p => el.append(typeof p === 'string' ? document.createTextNode(p) : p)); el.classList.remove('dash-skeleton'); }
 const ptsPct = r => { const w = +r.w, l = +r.l, t = +r.t, n = w + l + t; return n ? (2 * w + t) / (2 * n) : null; };
-{ const t0 = document.getElementById('takeaway'); if (t0) t0.classList.add('rv-multi'); }
 function draw() {
   const G = dash.data('games'), S = dash.data('splits');
   const head = document.querySelector('#dashboard .rv-head .rv-sub'), tk = $('takeaway');
   if (!head || !tk) return;
-  tk.classList.add('rv-multi');
   // line 1: through date and games waiting on InStat
   if (G.status === 'ok' && G.data.length) {
     const played = G.data.filter(g => g.result).sort((a, b) => +a.game - +b.game), last = played[played.length - 1];
